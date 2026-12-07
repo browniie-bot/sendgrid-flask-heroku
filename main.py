@@ -12,7 +12,7 @@ app = Flask(__name__)
 @app.route("/", methods=["POST", "GET"])
 def mail():
     if request.method == "POST":
-        sg = sendgrid.SendGridAPIClient(apikey=SENDGRID_API_KEY)
+        sg = sendgrid.SendGridAPIClient(api_key=SENDGRID_API_KEY)
         from_email = Email(request.form.get("from_email"))
         to_email = Email(request.form.get("to_email"))
         subject = request.form.get("subject")
